@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "parakeet",
+  "name": "Parakeet STT",
+  "python": "3.11",
+  "venv": "venv",
+  "variants": {
+    "cu130": {"lock": "locks/cu130.txt"},
+    "cu128": {"lock": "locks/cu128.txt"},
+    "cpu": {"lock": "locks/cpu.txt"}
+  },
+  "models": [
+    {
+      "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/resolve/541d1f99c6b0c3cd0b11a95167540bb8edefd82b/parakeet-tdt-0.6b-v3.nemo",
+      "sha256": "3cbdc85877e668ca7b82d0d56770eb1fac76691f55d6b97545e8d61ca588d10d",
+      "size": 2509332480,
+      "dest": "models/parakeet-tdt-0.6b-v3.nemo",
+      "modes": ["gpu"]
+    },
+    {
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2",
+      "sha256": "1495e91b59d7fc53ddca91f3431758ec99f8fa253fdb0e1e851be0f72b14b0f9",
+      "size": 487211443,
+      "dest": "models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
+      "extract": "tar.bz2",
+      "modes": ["cpu"]
+    }
+  ],
+  "modes": {
+    "gpu": {"start": "start-gpu.sh", "variants": ["cu130", "cu128"]},
+    "cpu": {"start": "start-cpu.sh", "variants": ["cpu"]}
+  },
+  "default_mode": {"gpu": "gpu", "cpu": "cpu"},
+  "smoke": ["-c", "import fastapi, uvicorn, soundfile, librosa, sherpa_onnx, torch; import nemo.collections.asr"],
+  "port": 8022,
+  "health": "/health",
+  "data": []
+}

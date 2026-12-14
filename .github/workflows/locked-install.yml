@@ -1,0 +1,30 @@
+# Checks that the uv lock files DwemerDistro installs from still install, and that the server imports.
+name: Locked install
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+jobs:
+  locked-install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv (the version DwemerDistro Core pins)
+        run: python3 -m pip install --quiet 'uv==0.13.15'
+      - name: Resolve every lock without installing
+        run: |
+          uv python install 3.11
+          for lock in locks/*.txt; do
+            uv venv --quiet --python 3.11 "/tmp/check-$(basename "$lock" .txt)"
+            uv pip install --dry-run --quiet --python "/tmp/check-$(basename "$lock" .txt)/bin/python" --require-hashes --torch-backend "$(basename "$lock" .txt)" -r "$lock"
+          done
+      - name: Install the CPU lock and run the smoke test
+        run: |
+          uv venv --quiet --python 3.11 /tmp/venv
+          uv pip install --quiet --python /tmp/venv/bin/python --require-hashes --torch-backend cpu -r locks/cpu.txt
+          /tmp/venv/bin/python -c "import json, subprocess, sys; m = json.load(open('ddistro-component.json')); sys.exit(subprocess.call([sys.executable, *m['smoke']]))"
