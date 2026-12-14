@@ -281,7 +281,8 @@ def initialize_model(
                     print(f"ERROR: Models not found at {model_dir}")
                     print("Run with --download flag to download models automatically")
                     sys.exit(1)
-    elif auto_download:
+    elif auto_download and not Path(os.environ.get("PARAKEET_NEMO_MODEL_PATH", "")).is_file():
+        # A checkpoint the installer already downloaded and verified is used as-is.
         os.environ["PARAKEET_NEMO_MODEL_PATH"] = str(download_models(precision))
 
     # Initialize backend

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "parakeet",
+  "name": "Parakeet STT",
+  "python": "3.11",
+  "venv": "venv",
+  "variants": {
+    "cu130": {"lock": "locks/cu130.txt"},
+    "cu128": {"lock": "locks/cu128.txt"},
+    "cpu": {"lock": "locks/cpu.txt"}
+  },
+  "apt": ["build-essential"],
+  "models": [
+    {
+      "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/resolve/541d1f99c6b0c3cd0b11a95167540bb8edefd82b/parakeet-tdt-0.6b-v3.nemo",
+      "sha256": "3cbdc85877e668ca7b82d0d56770eb1fac76691f55d6b97545e8d61ca588d10d",
+      "size": 2509332480,
+      "dest": "models/parakeet-tdt-0.6b-v3.nemo",
+      "modes": ["gpu"]
+    },
+    {
+      "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/47ae16ffe8296c615b38407145d645adf5f9e8c0/encoder.int8.onnx",
+      "sha256": "269c3819b33395c9a85b68afa6378d76cb52ccb2f38cb9e657285c23e0a1ebe8",
+      "size": 653312901,
+      "dest": "models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/encoder.int8.onnx",
+      "modes": ["cpu"]
+    },
+    {
+      "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/47ae16ffe8296c615b38407145d645adf5f9e8c0/decoder.int8.onnx",
+      "sha256": "0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5",
+      "size": 11845274,
+      "dest": "models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/decoder.int8.onnx",
+      "modes": ["cpu"]
+    },
+    {
+      "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/47ae16ffe8296c615b38407145d645adf5f9e8c0/joiner.int8.onnx",
+      "sha256": "cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98",
+      "size": 6355277,
+      "dest": "models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/joiner.int8.onnx",
+      "modes": ["cpu"]
+    },
+    {
+      "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/47ae16ffe8296c615b38407145d645adf5f9e8c0/tokens.txt",
+      "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d",
+      "size": 93939,
+      "dest": "models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/tokens.txt",
+      "modes": ["cpu"]
+    }
+  ],
+  "modes": {
+    "gpu": {"start": "start-gpu.sh", "variants": ["cu130", "cu128"]},
+    "cpu": {"start": "start-cpu.sh", "variants": ["cpu"]}
+  },
+  "default_mode": {"gpu": "gpu", "cpu": "cpu"},
+  "smoke": ["-c", "import fastapi, uvicorn, soundfile, librosa, sherpa_onnx, torch; import nemo.collections.asr"],
+  "port": 8022,
+  "health": "/health",
+  "data": []
+}
