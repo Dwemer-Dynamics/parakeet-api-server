@@ -9,6 +9,7 @@
     "cu128": {"lock": "locks/cu128.txt"},
     "cpu": {"lock": "locks/cpu.txt"}
   },
+  "apt": ["build-essential"],
   "models": [
     {
       "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/resolve/541d1f99c6b0c3cd0b11a95167540bb8edefd82b/parakeet-tdt-0.6b-v3.nemo",
