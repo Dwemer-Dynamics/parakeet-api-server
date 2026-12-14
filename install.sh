@@ -11,14 +11,15 @@ echo "Parakeet STT API Server - Installation"
 echo "========================================"
 echo ""
 
+# Use PYTHON_CMD when the caller supplies a specific interpreter.
+PYTHON_CMD="${PYTHON_CMD:-python3}"
+
 # Check if Python is installed
-if ! command -v python3 &> /dev/null; then
+if ! command -v "$PYTHON_CMD" &> /dev/null; then
     echo "ERROR: Python 3 is not installed"
     echo "Please install Python 3.8 or higher"
     exit 1
 fi
-
-PYTHON_CMD="python3"
 
 # Check Python version
 PYTHON_VERSION=$($PYTHON_CMD --version 2>&1 | awk '{print $2}')
